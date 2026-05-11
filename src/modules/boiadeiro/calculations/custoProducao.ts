@@ -11,7 +11,11 @@ function round(value: number, decimals = 2): number {
 }
 
 function sumOptional(values: Array<number | undefined>): number {
-  return values.reduce((acc, value) => acc + (value ?? 0), 0);
+  let total = 0;
+  for (const value of values) {
+    total += value ?? 0;
+  }
+  return total;
 }
 
 function isPositiveNumber(value: unknown): value is number {
